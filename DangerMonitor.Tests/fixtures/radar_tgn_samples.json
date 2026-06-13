@@ -1,0 +1,165 @@
+[
+  {
+    "raw_text": "Ростовская область опасность по БПЛА",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "attention",
+      "location_scope": "region",
+      "location_name": "Ростовская область",
+      "raw_location": "Ростовская область"
+    }
+  },
+  {
+    "raw_text": "Таганрог Внимание по БПЛА",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "attention",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "Таганрог и близлежащие, опасность по БПЛА",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "danger",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "Таганрог, Неклиновский р-н внимание по БПЛА",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "attention",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог, Неклиновский район"
+    }
+  },
+  {
+    "raw_text": "Ростовская область ракетная опасность",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "missile",
+      "danger_level": "attention",
+      "location_scope": "region",
+      "location_name": "Ростовская область",
+      "raw_location": "Ростовская область"
+    }
+  },
+  {
+    "raw_text": "Таганрог и близлежащие ракетная опасность",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "missile",
+      "danger_level": "danger",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "ДВА БПЛА в направление Таганрога. Время подлета минут 10-20",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "active",
+      "location_scope": "direction",
+      "location_name": "Таганрог",
+      "raw_location": "в направление Таганрога"
+    }
+  },
+  {
+    "raw_text": "Таганрог работает ПВО",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "unknown",
+      "danger_level": "active",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "Отбой ракетной опасности",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "missile",
+      "danger_level": "clear",
+      "location_scope": "unknown"
+    }
+  },
+  {
+    "raw_text": "Ростовская область отбой опасности по БПЛА",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "clear",
+      "location_scope": "region",
+      "location_name": "Ростовская область",
+      "raw_location": "Ростовская область"
+    }
+  },
+  {
+    "raw_text": "Отбой опасности Таганрог, режим внимания до конца суток",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "unknown",
+      "danger_level": "attention",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "Ростовская область. Отбой ракетной опасности. Опасность по БПЛА сохраняется",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "mixed",
+      "danger_level": "attention",
+      "location_scope": "region",
+      "location_name": "Ростовская область",
+      "raw_location": "Ростовская область"
+    }
+  },
+  {
+    "raw_text": "Сегодня ночью Ростовская область подвергалась массированной воздушной атаке. В ходе отражения воздушной атаки уничтожены БПЛА, информация о пострадавших уточняется.",
+    "expected": {
+      "message_kind": "report",
+      "threat_type": "drone",
+      "danger_level": "unknown",
+      "location_scope": "region",
+      "location_name": "Ростовская область",
+      "raw_location": "Ростовская область"
+    }
+  },
+  {
+    "raw_text": "Таганрог и близлежащие, опасность по БПЛА\n\nРадар Таганрог\nПодписаться в MAX\nОфициальные каналы",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "danger",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог"
+    }
+  },
+  {
+    "raw_text": "Фиксации БПЛА от Новоазовска, еще цели по маршруту, Таганрог приготовиться",
+    "expected": {
+      "message_kind": "status_update",
+      "threat_type": "drone",
+      "danger_level": "active",
+      "location_scope": "city",
+      "location_name": "Таганрог",
+      "raw_location": "Таганрог, от Новоазовска"
+    }
+  }
+]

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DangerMonitor.Api/DangerMonitor.Api.csproj" />
+  <Project Path="DangerMonitor.Tests/DangerMonitor.Tests.csproj" />
+</Solution>
