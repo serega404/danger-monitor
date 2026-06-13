@@ -8,9 +8,13 @@ on:
     branches:
       - master
 
+env:
+  SERVER_DOMAIN: ${{ gitea.server_url.replace('https://', '') }}
+
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
+    container: catthehacker/ubuntu:act-latest
 
     steps:
       - name: Checkout repository
@@ -25,7 +29,44 @@ jobs:
         run: dotnet restore
 
       - name: Build
-        run: dotnet build --no-restore
+        run: dotnet build --no-restore --configuration Release
 
       - name: Test
-        run: dotnet test --no-restore --no-build
+        run: dotnet test --no-restore --no-build --configuration Release --verbosity normal
+
+  docker:
+    runs-on: ubuntu-latest
+    # only build & push on push to master, skip for PRs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [build-and-test]
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: https://github.com/docker/metadata-action@v4
+        with:
+          images: ${{ env.SERVER_DOMAIN }}/${{ gitea.repository }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
+            type=sha,prefix={{branch}}-
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@65b78e6e13532edd9afa3aa52ac7964289d1a9c1
+        with:
+          registry: ${{ env.SERVER_DOMAIN }}
+          username: ${{ gitea.actor }}
+          password: ${{ secrets.TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
