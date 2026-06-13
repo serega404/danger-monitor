@@ -1,0 +1,17 @@
+services:
+  danger-monitor:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      Telegram__ApiId: ${Telegram__ApiId:-0}
+      Telegram__ApiHash: ${Telegram__ApiHash:-}
+      Telegram__PhoneNumber: ${Telegram__PhoneNumber:-}
+      Telegram__SessionPath: ${Telegram__SessionPath:-/app/data/telegram.session}
+      Telegram__Channels__0: ${Telegram__Channels__0:-radar_tgn}
+      AdminAuth__Password: ${AdminAuth__Password:-change-me}
+      Database__ConnectionString: ${Database__ConnectionString:-Data Source=/app/data/danger-monitor.db}
+      Llm__Enabled: ${Llm__Enabled:-false}
