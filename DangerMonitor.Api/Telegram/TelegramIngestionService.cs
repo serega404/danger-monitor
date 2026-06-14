@@ -22,6 +22,7 @@ public sealed class TelegramIngestionService(
         try
         {
             using var client = new Client(Config);
+            ApplyProxy(client);
             await client.LoginUserIfNeeded();
             client.OnUpdates += updates => HandleUpdatesAsync(updates, stoppingToken);
             logger.LogInformation("Telegram client logged in. Configured channels: {Channels}", string.Join(", ", options.Value.Channels));
@@ -54,6 +55,35 @@ public sealed class TelegramIngestionService(
             "password" => Ask("Telegram 2FA password: "),
             _ => null
         };
+    }
+
+    private void ApplyProxy(Client client)
+    {
+        var proxy = options.Value.Proxy;
+        if (!proxy.Enabled)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(proxy.MtProxyUrl))
+        {
+            client.MTProxyUrl = proxy.MtProxyUrl;
+            logger.LogInformation("MTProxy configured via MtProxyUrl");
+        }
+        else if (!string.IsNullOrWhiteSpace(proxy.Host) && proxy.Port > 0)
+        {
+            var url = $"https://t.me/proxy?server={proxy.Host}&port={proxy.Port}";
+            if (!string.IsNullOrWhiteSpace(proxy.Secret))
+            {
+                url += $"&secret={proxy.Secret}";
+            }
+            client.MTProxyUrl = url;
+            logger.LogInformation("MTProxy configured via Host:Port: {Host}:{Port}", proxy.Host, proxy.Port);
+        }
+        else
+        {
+            logger.LogWarning("Proxy enabled but no valid configuration found (set MtProxyUrl or Host+Port)");
+        }
     }
 
     private static string? Ask(string prompt)
