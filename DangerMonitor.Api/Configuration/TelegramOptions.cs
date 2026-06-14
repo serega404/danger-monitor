@@ -19,7 +19,7 @@ public sealed class ProxyOptions
     public bool Enabled { get; set; }
 
     /// <summary>
-    /// Full MTProxy URL, e.g. "https://t.me/proxy?server=1.2.3.4&port=443&secret=dd..."
+    /// Full MTProxy URL, e.g. "https://t.me/proxy?server=1.2.3.4&amp;port=443&amp;secret=dd..."
     /// If set, Host/Port/Secret are ignored.
     /// </summary>
     public string MtProxyUrl { get; set; } = string.Empty;

@@ -1,0 +1,599 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "DangerMonitor.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080/"
+    }
+  ],
+  "paths": {
+    "/admin": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Shows the current danger state in the Basic Auth protected admin UI.",
+        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/status": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Shows the current danger state in the Basic Auth protected admin UI.",
+        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/messages": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Shows recent Telegram messages in the Basic Auth protected admin UI.",
+        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          }
+        ]
+      }
+    },
+    "/admin/disagreements": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Shows classifier disagreements in the Basic Auth protected admin UI.",
+        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BasicAuth": []
+          }
+        ]
+      }
+    },
+    "/api/status": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Gets the current danger level for all monitored threat types.",
+        "description": "Public endpoint. No authentication is required.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/history": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Gets recent danger state transitions.",
+        "description": "Public endpoint. No authentication is required.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of records to return. Values are clamped to the range 1-500.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StateChangeResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/messages": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Gets recently ingested Telegram messages and their classifications.",
+        "description": "Public endpoint. No authentication is required.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of records to return. Values are clamped to the range 1-500.",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelegramMessageResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Status"
+        ],
+        "summary": "Gets basic health and configuration status.",
+        "description": "Public endpoint. No authentication is required.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DangerLevel": {
+        "type": "integer"
+      },
+      "HealthResponse": {
+        "required": [
+          "status",
+          "database",
+          "telegramListener",
+          "llm",
+          "checkedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "telegramListener": {
+            "type": "string"
+          },
+          "llm": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Basic service readiness and integration configuration state."
+      },
+      "LocationDto": {
+        "required": [
+          "locationScope",
+          "locationName",
+          "rawLocation"
+        ],
+        "type": "object",
+        "properties": {
+          "locationScope": {
+            "$ref": "#/components/schemas/LocationScope"
+          },
+          "locationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rawLocation": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "Location information extracted from a Telegram danger update."
+      },
+      "LocationScope": {
+        "type": "integer"
+      },
+      "MessageClassificationResponse": {
+        "required": [
+          "classifierName",
+          "messageKind",
+          "threatType",
+          "dangerLevel",
+          "locationScope",
+          "locationName",
+          "rawLocation",
+          "confidence",
+          "reason",
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "classifierName": {
+            "type": "string"
+          },
+          "messageKind": {
+            "$ref": "#/components/schemas/MessageKind"
+          },
+          "threatType": {
+            "$ref": "#/components/schemas/ThreatType"
+          },
+          "dangerLevel": {
+            "$ref": "#/components/schemas/DangerLevel"
+          },
+          "locationScope": {
+            "$ref": "#/components/schemas/LocationScope"
+          },
+          "locationName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rawLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "confidence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "format": "double"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "Classifier output associated with a stored Telegram message."
+      },
+      "MessageKind": {
+        "type": "integer"
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "StateChangeResponse": {
+        "required": [
+          "id",
+          "appliedAt",
+          "threatType",
+          "previousLevel",
+          "newLevel",
+          "sourceClassifier",
+          "reason",
+          "telegramMessageId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int64"
+          },
+          "appliedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "threatType": {
+            "$ref": "#/components/schemas/ThreatType"
+          },
+          "previousLevel": {
+            "$ref": "#/components/schemas/DangerLevel"
+          },
+          "newLevel": {
+            "$ref": "#/components/schemas/DangerLevel"
+          },
+          "sourceClassifier": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "telegramMessageId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "description": "Recorded transition between two danger levels."
+      },
+      "StatusPartDto": {
+        "required": [
+          "level",
+          "numericLevel",
+          "stale",
+          "updatedAt",
+          "reason",
+          "location",
+          "confidence"
+        ],
+        "type": "object",
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/DangerLevel"
+          },
+          "numericLevel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int32"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string"
+          },
+          "location": {
+            "oneOf": [
+              {
+                "nullable": true
+              },
+              {
+                "$ref": "#/components/schemas/LocationDto"
+              }
+            ]
+          },
+          "confidence": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "format": "double"
+          }
+        },
+        "description": "Current state for one monitored threat category or the overall aggregate."
+      },
+      "StatusResponse": {
+        "required": [
+          "overall",
+          "drone",
+          "missile"
+        ],
+        "type": "object",
+        "properties": {
+          "overall": {
+            "$ref": "#/components/schemas/StatusPartDto"
+          },
+          "drone": {
+            "$ref": "#/components/schemas/StatusPartDto"
+          },
+          "missile": {
+            "$ref": "#/components/schemas/StatusPartDto"
+          }
+        },
+        "description": "Current overall, drone, and missile danger state."
+      },
+      "TelegramMessageResponse": {
+        "required": [
+          "id",
+          "sourceChannel",
+          "telegramMessageId",
+          "telegramDate",
+          "receivedAt",
+          "rawText",
+          "cleanText",
+          "messageUrl",
+          "isProcessed",
+          "classifications"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int64"
+          },
+          "sourceChannel": {
+            "type": "string"
+          },
+          "telegramMessageId": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "format": "int64"
+          },
+          "telegramDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rawText": {
+            "type": "string"
+          },
+          "cleanText": {
+            "type": "string"
+          },
+          "messageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "isProcessed": {
+            "type": "boolean"
+          },
+          "classifications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageClassificationResponse"
+            }
+          }
+        },
+        "description": "Stored Telegram message and all classifier decisions produced for it."
+      },
+      "ThreatType": {
+        "type": "integer"
+      }
+    },
+    "securitySchemes": {
+      "BasicAuth": {
+        "type": "http",
+        "description": "HTTP Basic authentication for admin HTML endpoints.",
+        "scheme": "basic"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Admin"
+    },
+    {
+      "name": "Status"
+    }
+  ]
+}

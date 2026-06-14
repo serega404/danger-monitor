@@ -12,6 +12,10 @@ ASP.NET Core Web API сервис для мониторинга Telegram-кан�
   - `GET /api/history?limit=100`
   - `GET /api/messages?limit=100`
   - `GET /api/health`
+- Swagger/OpenAPI:
+  - Swagger UI: `/swagger` (`http://localhost:5127/swagger` при локальном запуске через launch profile)
+  - Runtime OpenAPI JSON: `/openapi/v1.json`
+  - Зафиксированный OpenAPI документ: `openapi/danger-monitor.openapi.json`
 - Telegram User API listener через `WTelegramClient`; только чтение.
 - OpenAI-compatible LLM classifier через `/chat/completions`; включается конфигом.
 - Простая admin UI за Basic Auth:
@@ -28,6 +32,42 @@ dotnet run --project DangerMonitor.Api
 ```
 
 По умолчанию SQLite создается автоматически применением EF Core миграций в файл `danger-monitor.db`.
+
+## OpenAPI и Swagger
+
+Во время работы сервиса Swagger UI доступен по адресу:
+
+```text
+http://localhost:5127/swagger
+```
+
+OpenAPI JSON отдается приложением по адресу:
+
+```text
+http://localhost:5127/openapi/v1.json
+```
+
+В Docker эти же endpoints доступны через опубликованный порт, например `http://localhost:8080/swagger` и `http://localhost:8080/openapi/v1.json`.
+
+В репозитории хранится сгенерированная копия спецификации:
+
+```text
+openapi/danger-monitor.openapi.json
+```
+
+Чтобы обновить файл после изменения endpoints:
+
+```bash
+scripts/generate-openapi.sh
+```
+
+Для другого публичного адреса сервера:
+
+```bash
+OPENAPI_PUBLIC_URL=https://example.com scripts/generate-openapi.sh
+```
+
+Скрипт запускает API с временной SQLite базой в `/tmp`, скачивает `/openapi/v1.json` и не использует локальный `.env` или `data/`.
 
 ## Миграции
 
@@ -50,9 +90,18 @@ dotnet tool run dotnet-ef database update --project DangerMonitor.Api --startup-
     "ApiHash": "",
     "PhoneNumber": "",
     "SessionPath": "telegram.session",
+    "VerificationCode": "",
+    "TwoFactorPassword": "",
     "Channels": [ "radar_tgn" ],
     "BackfillOnStartup": false,
-    "BackfillLimit": 50
+    "BackfillLimit": 50,
+    "Proxy": {
+      "Enabled": false,
+      "MtProxyUrl": "",
+      "Host": "",
+      "Port": 0,
+      "Secret": ""
+    }
   },
   "Database": {
     "ConnectionString": "Data Source=danger-monitor.db"

@@ -7,12 +7,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DangerMonitor.Api.Controllers;
 
+/// <summary>
+/// Basic Auth protected HTML admin pages.
+/// </summary>
+[ApiController]
 [Authorize(AuthenticationSchemes = "Basic")]
 [Route("admin")]
+[Produces("text/html")]
 public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManager stateManager) : Controller
 {
+    /// <summary>
+    /// Shows the current danger state in the Basic Auth protected admin UI.
+    /// </summary>
+    /// <remarks>
+    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// </remarks>
     [HttpGet("")]
     [HttpGet("status")]
+    [EndpointSummary("Admin status page")]
+    [EndpointDescription("HTML admin page showing the current aggregate, drone, and missile danger status. Requires HTTP Basic authentication.")]
+    [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Status(CancellationToken cancellationToken)
     {
         var state = await stateManager.GetCurrentAsync(cancellationToken);
@@ -28,7 +43,17 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
         return HtmlContent(html);
     }
 
+    /// <summary>
+    /// Shows recent Telegram messages in the Basic Auth protected admin UI.
+    /// </summary>
+    /// <remarks>
+    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// </remarks>
     [HttpGet("messages")]
+    [EndpointSummary("Admin messages page")]
+    [EndpointDescription("HTML admin page listing the most recent stored Telegram messages and classifier results. Requires HTTP Basic authentication.")]
+    [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Messages(CancellationToken cancellationToken)
     {
         var messages = await db.TelegramMessages.AsNoTracking()
@@ -47,7 +72,17 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
         return HtmlContent(Page("Messages", rows));
     }
 
+    /// <summary>
+    /// Shows classifier disagreements in the Basic Auth protected admin UI.
+    /// </summary>
+    /// <remarks>
+    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// </remarks>
     [HttpGet("disagreements")]
+    [EndpointSummary("Admin disagreements page")]
+    [EndpointDescription("HTML admin page listing recent disagreements between classifiers. Requires HTTP Basic authentication.")]
+    [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Disagreements(CancellationToken cancellationToken)
     {
         var rows = await db.ClassifierDisagreements.AsNoTracking()

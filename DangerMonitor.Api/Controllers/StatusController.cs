@@ -7,14 +7,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DangerMonitor.Api.Controllers;
 
+/// <summary>
+/// Public JSON endpoints for current status, history, messages, and health.
+/// </summary>
 [ApiController]
 [Route("api")]
+[Produces("application/json")]
 public sealed class StatusController(
     IThreatStateManager stateManager,
     DangerMonitorDbContext db,
     IConfiguration configuration) : ControllerBase
 {
+    /// <summary>
+    /// Gets the current danger level for all monitored threat types.
+    /// </summary>
+    /// <remarks>
+    /// Public endpoint. No authentication is required.
+    /// </remarks>
     [HttpGet("status")]
+    [EndpointSummary("Current danger status")]
+    [EndpointDescription("Returns the aggregate status plus separate drone and missile threat states.")]
+    [ProducesResponseType<StatusResponse>(StatusCodes.Status200OK)]
     public async Task<StatusResponse> Status(CancellationToken cancellationToken)
     {
         var state = await stateManager.GetCurrentAsync(cancellationToken);
@@ -29,16 +42,26 @@ public sealed class StatusController(
             ToDto(state.MissileState));
     }
 
+    /// <summary>
+    /// Gets recent danger state transitions.
+    /// </summary>
+    /// <param name="limit">Maximum number of records to return. Values are clamped to the range 1-500.</param>
+    /// <param name="cancellationToken">Request cancellation token.</param>
+    /// <remarks>
+    /// Public endpoint. No authentication is required.
+    /// </remarks>
     [HttpGet("history")]
-    public async Task<object> History([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
+    [EndpointSummary("Recent status history")]
+    [EndpointDescription("Returns recent persisted danger level changes, ordered newest first. The limit query parameter is clamped between 1 and 500.")]
+    [ProducesResponseType<IReadOnlyCollection<StateChangeResponse>>(StatusCodes.Status200OK)]
+    public async Task<IReadOnlyCollection<StateChangeResponse>> History([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
     {
         limit = Math.Clamp(limit, 1, 500);
         return await db.StateChanges
             .AsNoTracking()
             .OrderByDescending(x => x.AppliedAt)
             .Take(limit)
-            .Select(x => new
-            {
+            .Select(x => new StateChangeResponse(
                 x.Id,
                 x.AppliedAt,
                 x.ThreatType,
@@ -46,13 +69,23 @@ public sealed class StatusController(
                 x.NewLevel,
                 x.SourceClassifier,
                 x.Reason,
-                x.TelegramMessageId
-            })
+                x.TelegramMessageId))
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>
+    /// Gets recently ingested Telegram messages and their classifications.
+    /// </summary>
+    /// <param name="limit">Maximum number of records to return. Values are clamped to the range 1-500.</param>
+    /// <param name="cancellationToken">Request cancellation token.</param>
+    /// <remarks>
+    /// Public endpoint. No authentication is required.
+    /// </remarks>
     [HttpGet("messages")]
-    public async Task<object> Messages([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
+    [EndpointSummary("Recent Telegram messages")]
+    [EndpointDescription("Returns recent stored Telegram messages, including raw and cleaned text and classifier outputs. The limit query parameter is clamped between 1 and 500.")]
+    [ProducesResponseType<IReadOnlyCollection<TelegramMessageResponse>>(StatusCodes.Status200OK)]
+    public async Task<IReadOnlyCollection<TelegramMessageResponse>> Messages([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
     {
         limit = Math.Clamp(limit, 1, 500);
         return await db.TelegramMessages
@@ -60,8 +93,7 @@ public sealed class StatusController(
             .Include(x => x.Classifications)
             .OrderByDescending(x => x.TelegramDate)
             .Take(limit)
-            .Select(x => new
-            {
+            .Select(x => new TelegramMessageResponse(
                 x.Id,
                 x.SourceChannel,
                 x.TelegramMessageId,
@@ -71,8 +103,7 @@ public sealed class StatusController(
                 x.CleanText,
                 x.MessageUrl,
                 x.IsProcessed,
-                Classifications = x.Classifications.Select(c => new
-                {
+                x.Classifications.Select(c => new MessageClassificationResponse(
                     c.ClassifierName,
                     c.MessageKind,
                     c.ThreatType,
@@ -82,14 +113,21 @@ public sealed class StatusController(
                     c.RawLocation,
                     c.Confidence,
                     c.Reason,
-                    c.Error
-                })
-            })
+                    c.Error)).ToList()))
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>
+    /// Gets basic health and configuration status.
+    /// </summary>
+    /// <remarks>
+    /// Public endpoint. No authentication is required.
+    /// </remarks>
     [HttpGet("health")]
-    public async Task<object> Health(CancellationToken cancellationToken)
+    [EndpointSummary("Service health")]
+    [EndpointDescription("Checks database connectivity and reports whether Telegram listener and LLM classification are configured.")]
+    [ProducesResponseType<HealthResponse>(StatusCodes.Status200OK)]
+    public async Task<HealthResponse> Health(CancellationToken cancellationToken)
     {
         var dbOk = await db.Database.CanConnectAsync(cancellationToken);
         var telegramConfigured =
@@ -97,14 +135,12 @@ public sealed class StatusController(
             !string.IsNullOrWhiteSpace(configuration.GetValue<string>("Telegram:ApiHash")) &&
             configuration.GetSection("Telegram:Channels").Get<string[]>()?.Length > 0;
 
-        return new
-        {
-            status = dbOk ? "ok" : "degraded",
-            database = dbOk ? "ok" : "unavailable",
-            telegram_listener = telegramConfigured ? "configured" : "disabled",
-            llm = configuration.GetValue<bool>("Llm:Enabled") ? "enabled" : "disabled",
-            checked_at = DateTimeOffset.UtcNow
-        };
+        return new HealthResponse(
+            dbOk ? "ok" : "degraded",
+            dbOk ? "ok" : "unavailable",
+            telegramConfigured ? "configured" : "disabled",
+            configuration.GetValue<bool>("Llm:Enabled") ? "enabled" : "disabled",
+            DateTimeOffset.UtcNow);
     }
 
     private static StatusPartDto ToDto(ThreatStateSnapshot state) => new(
