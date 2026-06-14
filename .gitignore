@@ -1,0 +1,11 @@
+bin/
+obj/
+*.dll
+*.pdb
+*.cache
+BuildHost/
+*.user
+*.suo
+.vs/
+.idea/
+*.DotSettings.user
