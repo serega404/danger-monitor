@@ -58,11 +58,12 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
     {
         var messages = await db.TelegramMessages.AsNoTracking()
             .Include(x => x.Classifications)
-            .OrderByDescending(x => x.TelegramDate)
-            .Take(100)
             .ToListAsync(cancellationToken);
 
-        var rows = string.Join('\n', messages.Select(m => $"""
+        var rows = string.Join('\n', messages
+            .OrderByDescending(x => x.TelegramDate)
+            .Take(100)
+            .Select(m => $"""
 <article><h2>{Html(m.SourceChannel)} #{m.TelegramMessageId}</h2><pre>{Html(m.RawText)}</pre>
 <p><b>Clean:</b> {Html(m.CleanText)}</p>
 {string.Join("", m.Classifications.Select(c => $"<p><b>{Html(c.ClassifierName)}</b>: {c.MessageKind}, {c.ThreatType}, {c.DangerLevel}, {c.LocationScope}, conf={c.Confidence:0.00}<br>{Html(c.Reason)} {Html(c.Error)}</p>"))}
@@ -87,11 +88,12 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
     {
         var rows = await db.ClassifierDisagreements.AsNoTracking()
             .Include(x => x.TelegramMessage)
-            .OrderByDescending(x => x.CreatedAt)
-            .Take(100)
             .ToListAsync(cancellationToken);
 
-        var html = string.Join('\n', rows.Select(d => $"""
+        var html = string.Join('\n', rows
+            .OrderByDescending(x => x.CreatedAt)
+            .Take(100)
+            .Select(d => $"""
 <article class="disagreement"><h2>Message #{d.TelegramMessageId}</h2><p>{Html(d.DifferenceSummary)}</p><pre>{Html(d.TelegramMessage?.RawText)}</pre><p>reviewed={d.IsReviewed}</p></article>
 """));
         return HtmlContent(Page("Disagreements", html));

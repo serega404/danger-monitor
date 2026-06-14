@@ -24,7 +24,8 @@ public sealed class TelegramIngestionService(
             using var client = new Client(Config);
             ApplyProxy(client);
             await client.LoginUserIfNeeded();
-            client.OnUpdates += updates => HandleUpdatesAsync(updates, stoppingToken);
+            var configuredChannels = await ResolveConfiguredChannelsAsync(client, stoppingToken);
+            client.OnUpdates += updates => HandleUpdatesAsync(updates, configuredChannels, stoppingToken);
             logger.LogInformation("Telegram client logged in. Configured channels: {Channels}", string.Join(", ", options.Value.Channels));
 
             if (options.Value.BackfillOnStartup)
@@ -109,14 +110,13 @@ public sealed class TelegramIngestionService(
         await processor.ProcessAsync(message, cancellationToken);
     }
 
-    private async Task HandleUpdatesAsync(UpdatesBase updates, CancellationToken cancellationToken)
+    private async Task HandleUpdatesAsync(UpdatesBase updates, IReadOnlyDictionary<long, string> configuredChannels, CancellationToken cancellationToken)
     {
         foreach (var update in updates.UpdateList)
         {
             var message = update switch
             {
                 UpdateNewChannelMessage channelMessage => channelMessage.message as Message,
-                UpdateNewMessage newMessage => newMessage.message as Message,
                 _ => null
             };
 
@@ -125,7 +125,7 @@ public sealed class TelegramIngestionService(
                 continue;
             }
 
-            var channel = ResolveConfiguredChannelName(message);
+            var channel = ResolveConfiguredChannelName(message, configuredChannels);
             if (channel is null)
             {
                 continue;
@@ -178,16 +178,44 @@ public sealed class TelegramIngestionService(
         }
     }
 
-    private string? ResolveConfiguredChannelName(Message message)
+    private async Task<IReadOnlyDictionary<long, string>> ResolveConfiguredChannelsAsync(Client client, CancellationToken cancellationToken)
+    {
+        var resolved = new Dictionary<long, string>();
+
+        foreach (var configuredChannel in options.Value.Channels)
+        {
+            var username = configuredChannel.Trim().TrimStart('@');
+            try
+            {
+                var chat = await client.Contacts_ResolveUsername(username);
+                if (chat?.Chat is Channel channel)
+                {
+                    resolved[channel.ID] = username;
+                }
+                else
+                {
+                    logger.LogWarning("Configured Telegram channel {Channel} was not resolved to a channel", configuredChannel);
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "Failed to resolve configured Telegram channel {Channel}", configuredChannel);
+            }
+        }
+
+        return resolved;
+    }
+
+    private string? ResolveConfiguredChannelName(Message message, IReadOnlyDictionary<long, string> configuredChannels)
     {
         if (message.Peer is PeerChannel peerChannel)
         {
-            var numeric = peerChannel.channel_id.ToString();
-            return options.Value.Channels.FirstOrDefault(x =>
-                string.Equals(x.TrimStart('@'), numeric, StringComparison.OrdinalIgnoreCase)) ?? options.Value.Channels.FirstOrDefault()?.TrimStart('@');
+            return configuredChannels.TryGetValue(peerChannel.channel_id, out var channel)
+                ? channel
+                : null;
         }
 
-        return options.Value.Channels.FirstOrDefault()?.TrimStart('@');
+        return null;
     }
 
     private static string BuildMessageUrl(string channel, int id) => $"https://t.me/{channel.TrimStart('@')}/{id}";
