@@ -4,6 +4,8 @@ obj/
 *.pdb
 *.cache
 BuildHost/
+.env
+data/
 *.user
 *.suo
 .vs/

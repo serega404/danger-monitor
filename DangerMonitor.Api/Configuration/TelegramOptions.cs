@@ -6,6 +6,8 @@ public sealed class TelegramOptions
     public string ApiHash { get; set; } = string.Empty;
     public string PhoneNumber { get; set; } = string.Empty;
     public string SessionPath { get; set; } = "telegram.session";
+    public string VerificationCode { get; set; } = string.Empty;
+    public string TwoFactorPassword { get; set; } = string.Empty;
     public string[] Channels { get; set; } = [];
     public bool BackfillOnStartup { get; set; }
     public int BackfillLimit { get; set; } = 50;

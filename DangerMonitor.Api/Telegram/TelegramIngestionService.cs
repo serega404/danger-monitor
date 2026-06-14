@@ -51,8 +51,8 @@ public sealed class TelegramIngestionService(
             "api_hash" => options.Value.ApiHash,
             "phone_number" => options.Value.PhoneNumber,
             "session_pathname" => options.Value.SessionPath,
-            "verification_code" => Ask("Telegram verification code: "),
-            "password" => Ask("Telegram 2FA password: "),
+            "verification_code" => GetSecretOrAsk(options.Value.VerificationCode, "Telegram verification code: "),
+            "password" => GetSecretOrAsk(options.Value.TwoFactorPassword, "Telegram 2FA password: "),
             _ => null
         };
     }
@@ -90,6 +90,16 @@ public sealed class TelegramIngestionService(
     {
         Console.Write(prompt);
         return Console.ReadLine();
+    }
+
+    private static string? GetSecretOrAsk(string configuredValue, string prompt)
+    {
+        if (!string.IsNullOrWhiteSpace(configuredValue))
+        {
+            return configuredValue;
+        }
+
+        return Console.IsInputRedirected ? null : Ask(prompt);
     }
 
     public async Task ProcessMessageAsync(IncomingTelegramMessage message, CancellationToken cancellationToken)

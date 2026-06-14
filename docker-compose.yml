@@ -11,7 +11,17 @@ services:
       Telegram__ApiHash: ${Telegram__ApiHash:-}
       Telegram__PhoneNumber: ${Telegram__PhoneNumber:-}
       Telegram__SessionPath: ${Telegram__SessionPath:-/app/data/telegram.session}
+      Telegram__VerificationCode: ${Telegram__VerificationCode:-}
+      Telegram__TwoFactorPassword: ${Telegram__TwoFactorPassword:-}
       Telegram__Channels__0: ${Telegram__Channels__0:-radar_tgn}
+      Telegram__Proxy__Enabled: ${Telegram__Proxy__Enabled:-false}
+      Telegram__Proxy__MtProxyUrl: ${Telegram__Proxy__MtProxyUrl:-}
+      Telegram__Proxy__Host: ${Telegram__Proxy__Host:-}
+      Telegram__Proxy__Port: ${Telegram__Proxy__Port:-0}
+      Telegram__Proxy__Secret: ${Telegram__Proxy__Secret:-}
       AdminAuth__Password: ${AdminAuth__Password:-change-me}
       Database__ConnectionString: ${Database__ConnectionString:-Data Source=/app/data/danger-monitor.db}
       Llm__Enabled: ${Llm__Enabled:-false}
+      Llm__BaseUrl: ${Llm__BaseUrl:-https://api.openai.com/v1}
+      Llm__ApiKey: ${Llm__ApiKey:-}
+      Llm__Model: ${Llm__Model:-gpt-4.1-mini}
