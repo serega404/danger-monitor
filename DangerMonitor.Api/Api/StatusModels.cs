@@ -3,7 +3,7 @@ using DangerMonitor.Api.Domain;
 namespace DangerMonitor.Api.Api;
 
 /// <summary>
-/// Location information extracted from a Telegram danger update.
+/// Информация о локации, извлеченная из Telegram-сообщения об опасности.
 /// </summary>
 public sealed record LocationDto(
     LocationScope LocationScope,
@@ -11,7 +11,7 @@ public sealed record LocationDto(
     string? RawLocation);
 
 /// <summary>
-/// Current state for one monitored threat category or the overall aggregate.
+/// Текущее состояние одной отслеживаемой категории угроз или общего агрегированного статуса.
 /// </summary>
 public sealed record StatusPartDto(
     DangerLevel Level,
@@ -23,7 +23,7 @@ public sealed record StatusPartDto(
     double Confidence);
 
 /// <summary>
-/// Current overall, drone, and missile danger state.
+/// Текущий общий статус опасности, статус БПЛА и статус ракетной угрозы.
 /// </summary>
 public sealed record StatusResponse(
     StatusPartDto Overall,
@@ -31,7 +31,7 @@ public sealed record StatusResponse(
     StatusPartDto Missile);
 
 /// <summary>
-/// Recorded transition between two danger levels.
+/// Сохраненный переход между двумя уровнями опасности.
 /// </summary>
 public sealed record StateChangeResponse(
     long Id,
@@ -44,7 +44,7 @@ public sealed record StateChangeResponse(
     long? TelegramMessageId);
 
 /// <summary>
-/// Classifier output associated with a stored Telegram message.
+/// Результат классификатора, связанный с сохраненным Telegram-сообщением.
 /// </summary>
 public sealed record MessageClassificationResponse(
     string ClassifierName,
@@ -59,7 +59,7 @@ public sealed record MessageClassificationResponse(
     string? Error);
 
 /// <summary>
-/// Stored Telegram message and all classifier decisions produced for it.
+/// Сохраненное Telegram-сообщение и все решения классификаторов по нему.
 /// </summary>
 public sealed record TelegramMessageResponse(
     long Id,
@@ -74,7 +74,7 @@ public sealed record TelegramMessageResponse(
     IReadOnlyCollection<MessageClassificationResponse> Classifications);
 
 /// <summary>
-/// Basic service readiness and integration configuration state.
+/// Базовая готовность сервиса и состояние конфигурации интеграций.
 /// </summary>
 public sealed record HealthResponse(
     string Status,

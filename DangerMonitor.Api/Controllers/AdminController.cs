@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace DangerMonitor.Api.Controllers;
 
 /// <summary>
-/// Basic Auth protected HTML admin pages.
+/// HTML-страницы администрирования, защищенные Basic Auth.
 /// </summary>
 [ApiController]
 [Authorize(AuthenticationSchemes = "Basic")]
@@ -17,15 +17,15 @@ namespace DangerMonitor.Api.Controllers;
 public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManager stateManager) : Controller
 {
     /// <summary>
-    /// Shows the current danger state in the Basic Auth protected admin UI.
+    /// Показывает текущий статус опасности в защищенной Basic Auth админ-панели.
     /// </summary>
     /// <remarks>
-    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// Требует HTTP Basic authentication с учетными данными из секции AdminAuth.
     /// </remarks>
     [HttpGet("")]
     [HttpGet("status")]
-    [EndpointSummary("Admin status page")]
-    [EndpointDescription("HTML admin page showing the current aggregate, drone, and missile danger status. Requires HTTP Basic authentication.")]
+    [EndpointSummary("Админ-страница статуса")]
+    [EndpointDescription("HTML-страница админ-панели с общим статусом опасности, статусом БПЛА и ракетной угрозы. Требует HTTP Basic authentication.")]
     [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Status(CancellationToken cancellationToken)
@@ -44,14 +44,14 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
     }
 
     /// <summary>
-    /// Shows recent Telegram messages in the Basic Auth protected admin UI.
+    /// Показывает последние Telegram-сообщения в защищенной Basic Auth админ-панели.
     /// </summary>
     /// <remarks>
-    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// Требует HTTP Basic authentication с учетными данными из секции AdminAuth.
     /// </remarks>
     [HttpGet("messages")]
-    [EndpointSummary("Admin messages page")]
-    [EndpointDescription("HTML admin page listing the most recent stored Telegram messages and classifier results. Requires HTTP Basic authentication.")]
+    [EndpointSummary("Админ-страница сообщений")]
+    [EndpointDescription("HTML-страница админ-панели со списком последних сохраненных Telegram-сообщений и результатов классификаторов. Требует HTTP Basic authentication.")]
     [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Messages(CancellationToken cancellationToken)
@@ -74,14 +74,14 @@ public sealed class AdminController(DangerMonitorDbContext db, IThreatStateManag
     }
 
     /// <summary>
-    /// Shows classifier disagreements in the Basic Auth protected admin UI.
+    /// Показывает расхождения классификаторов в защищенной Basic Auth админ-панели.
     /// </summary>
     /// <remarks>
-    /// Requires HTTP Basic authentication using the configured AdminAuth credentials.
+    /// Требует HTTP Basic authentication с учетными данными из секции AdminAuth.
     /// </remarks>
     [HttpGet("disagreements")]
-    [EndpointSummary("Admin disagreements page")]
-    [EndpointDescription("HTML admin page listing recent disagreements between classifiers. Requires HTTP Basic authentication.")]
+    [EndpointSummary("Админ-страница расхождений")]
+    [EndpointDescription("HTML-страница админ-панели со списком последних расхождений между классификаторами. Требует HTTP Basic authentication.")]
     [ProducesResponseType<string>(StatusCodes.Status200OK, "text/html")]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ContentResult> Disagreements(CancellationToken cancellationToken)

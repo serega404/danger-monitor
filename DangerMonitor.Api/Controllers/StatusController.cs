@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace DangerMonitor.Api.Controllers;
 
 /// <summary>
-/// Public JSON endpoints for current status, history, messages, and health.
+/// Публичные JSON endpoints текущего статуса, истории, сообщений и health-check.
 /// </summary>
 [ApiController]
 [Route("api")]
@@ -19,14 +19,14 @@ public sealed class StatusController(
     IConfiguration configuration) : ControllerBase
 {
     /// <summary>
-    /// Gets the current danger level for all monitored threat types.
+    /// Возвращает текущий уровень опасности по всем отслеживаемым типам угроз.
     /// </summary>
     /// <remarks>
-    /// Public endpoint. No authentication is required.
+    /// Публичный endpoint. Аутентификация не требуется.
     /// </remarks>
     [HttpGet("status")]
-    [EndpointSummary("Current danger status")]
-    [EndpointDescription("Returns the aggregate status plus separate drone and missile threat states.")]
+    [EndpointSummary("Текущий статус опасности")]
+    [EndpointDescription("Возвращает общий статус, а также отдельные состояния угрозы БПЛА и ракетной угрозы.")]
     [ProducesResponseType<StatusResponse>(StatusCodes.Status200OK)]
     public async Task<StatusResponse> Status(CancellationToken cancellationToken)
     {
@@ -43,16 +43,16 @@ public sealed class StatusController(
     }
 
     /// <summary>
-    /// Gets recent danger state transitions.
+    /// Возвращает последние изменения состояния опасности.
     /// </summary>
-    /// <param name="limit">Maximum number of records to return. Values are clamped to the range 1-500.</param>
-    /// <param name="cancellationToken">Request cancellation token.</param>
+    /// <param name="limit">Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.</param>
+    /// <param name="cancellationToken">Токен отмены запроса.</param>
     /// <remarks>
-    /// Public endpoint. No authentication is required.
+    /// Публичный endpoint. Аутентификация не требуется.
     /// </remarks>
     [HttpGet("history")]
-    [EndpointSummary("Recent status history")]
-    [EndpointDescription("Returns recent persisted danger level changes, ordered newest first. The limit query parameter is clamped between 1 and 500.")]
+    [EndpointSummary("Последняя история статусов")]
+    [EndpointDescription("Возвращает последние сохраненные изменения уровней опасности, отсортированные от новых к старым. Параметр limit ограничивается диапазоном 1-500.")]
     [ProducesResponseType<IReadOnlyCollection<StateChangeResponse>>(StatusCodes.Status200OK)]
     public async Task<IReadOnlyCollection<StateChangeResponse>> History([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
     {
@@ -74,16 +74,16 @@ public sealed class StatusController(
     }
 
     /// <summary>
-    /// Gets recently ingested Telegram messages and their classifications.
+    /// Возвращает последние загруженные Telegram-сообщения и их классификации.
     /// </summary>
-    /// <param name="limit">Maximum number of records to return. Values are clamped to the range 1-500.</param>
-    /// <param name="cancellationToken">Request cancellation token.</param>
+    /// <param name="limit">Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.</param>
+    /// <param name="cancellationToken">Токен отмены запроса.</param>
     /// <remarks>
-    /// Public endpoint. No authentication is required.
+    /// Публичный endpoint. Аутентификация не требуется.
     /// </remarks>
     [HttpGet("messages")]
-    [EndpointSummary("Recent Telegram messages")]
-    [EndpointDescription("Returns recent stored Telegram messages, including raw and cleaned text and classifier outputs. The limit query parameter is clamped between 1 and 500.")]
+    [EndpointSummary("Последние Telegram-сообщения")]
+    [EndpointDescription("Возвращает последние сохраненные Telegram-сообщения: исходный и очищенный текст, а также результаты классификаторов. Параметр limit ограничивается диапазоном 1-500.")]
     [ProducesResponseType<IReadOnlyCollection<TelegramMessageResponse>>(StatusCodes.Status200OK)]
     public async Task<IReadOnlyCollection<TelegramMessageResponse>> Messages([FromQuery] int limit = 100, CancellationToken cancellationToken = default)
     {
@@ -118,14 +118,14 @@ public sealed class StatusController(
     }
 
     /// <summary>
-    /// Gets basic health and configuration status.
+    /// Возвращает базовое состояние сервиса и конфигурации интеграций.
     /// </summary>
     /// <remarks>
-    /// Public endpoint. No authentication is required.
+    /// Публичный endpoint. Аутентификация не требуется.
     /// </remarks>
     [HttpGet("health")]
-    [EndpointSummary("Service health")]
-    [EndpointDescription("Checks database connectivity and reports whether Telegram listener and LLM classification are configured.")]
+    [EndpointSummary("Состояние сервиса")]
+    [EndpointDescription("Проверяет подключение к базе данных и показывает, настроены ли Telegram listener и LLM-классификация.")]
     [ProducesResponseType<HealthResponse>(StatusCodes.Status200OK)]
     public async Task<HealthResponse> Health(CancellationToken cancellationToken)
     {

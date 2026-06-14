@@ -15,8 +15,8 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Shows the current danger state in the Basic Auth protected admin UI.",
-        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "summary": "Показывает текущий статус опасности в защищенной Basic Auth админ-панели.",
+        "description": "Требует HTTP Basic authentication с учетными данными из секции AdminAuth.",
         "responses": {
           "200": {
             "description": "OK",
@@ -51,8 +51,8 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Shows the current danger state in the Basic Auth protected admin UI.",
-        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "summary": "Показывает текущий статус опасности в защищенной Basic Auth админ-панели.",
+        "description": "Требует HTTP Basic authentication с учетными данными из секции AdminAuth.",
         "responses": {
           "200": {
             "description": "OK",
@@ -87,8 +87,8 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Shows recent Telegram messages in the Basic Auth protected admin UI.",
-        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "summary": "Показывает последние Telegram-сообщения в защищенной Basic Auth админ-панели.",
+        "description": "Требует HTTP Basic authentication с учетными данными из секции AdminAuth.",
         "responses": {
           "200": {
             "description": "OK",
@@ -123,8 +123,8 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Shows classifier disagreements in the Basic Auth protected admin UI.",
-        "description": "Requires HTTP Basic authentication using the configured AdminAuth credentials.",
+        "summary": "Показывает расхождения классификаторов в защищенной Basic Auth админ-панели.",
+        "description": "Требует HTTP Basic authentication с учетными данными из секции AdminAuth.",
         "responses": {
           "200": {
             "description": "OK",
@@ -159,8 +159,8 @@
         "tags": [
           "Status"
         ],
-        "summary": "Gets the current danger level for all monitored threat types.",
-        "description": "Public endpoint. No authentication is required.",
+        "summary": "Возвращает текущий уровень опасности по всем отслеживаемым типам угроз.",
+        "description": "Публичный endpoint. Аутентификация не требуется.",
         "responses": {
           "200": {
             "description": "OK",
@@ -180,13 +180,13 @@
         "tags": [
           "Status"
         ],
-        "summary": "Gets recent danger state transitions.",
-        "description": "Public endpoint. No authentication is required.",
+        "summary": "Возвращает последние изменения состояния опасности.",
+        "description": "Публичный endpoint. Аутентификация не требуется.",
         "parameters": [
           {
             "name": "limit",
             "in": "query",
-            "description": "Maximum number of records to return. Values are clamped to the range 1-500.",
+            "description": "Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
               "format": "int32",
@@ -216,13 +216,13 @@
         "tags": [
           "Status"
         ],
-        "summary": "Gets recently ingested Telegram messages and their classifications.",
-        "description": "Public endpoint. No authentication is required.",
+        "summary": "Возвращает последние загруженные Telegram-сообщения и их классификации.",
+        "description": "Публичный endpoint. Аутентификация не требуется.",
         "parameters": [
           {
             "name": "limit",
             "in": "query",
-            "description": "Maximum number of records to return. Values are clamped to the range 1-500.",
+            "description": "Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
               "format": "int32",
@@ -252,8 +252,8 @@
         "tags": [
           "Status"
         ],
-        "summary": "Gets basic health and configuration status.",
-        "description": "Public endpoint. No authentication is required.",
+        "summary": "Возвращает базовое состояние сервиса и конфигурации интеграций.",
+        "description": "Публичный endpoint. Аутентификация не требуется.",
         "responses": {
           "200": {
             "description": "OK",
@@ -301,7 +301,7 @@
             "format": "date-time"
           }
         },
-        "description": "Basic service readiness and integration configuration state."
+        "description": "Базовая готовность сервиса и состояние конфигурации интеграций."
       },
       "LocationDto": {
         "required": [
@@ -323,7 +323,7 @@
             "nullable": true
           }
         },
-        "description": "Location information extracted from a Telegram danger update."
+        "description": "Информация о локации, извлеченная из Telegram-сообщения об опасности."
       },
       "LocationScope": {
         "type": "integer"
@@ -378,7 +378,7 @@
             "nullable": true
           }
         },
-        "description": "Classifier output associated with a stored Telegram message."
+        "description": "Результат классификатора, связанный с сохраненным Telegram-сообщением."
       },
       "MessageKind": {
         "type": "integer"
@@ -451,7 +451,7 @@
             "nullable": true
           }
         },
-        "description": "Recorded transition between two danger levels."
+        "description": "Сохраненный переход между двумя уровнями опасности."
       },
       "StatusPartDto": {
         "required": [
@@ -498,7 +498,7 @@
             "format": "double"
           }
         },
-        "description": "Current state for one monitored threat category or the overall aggregate."
+        "description": "Текущее состояние одной отслеживаемой категории угроз или общего агрегированного статуса."
       },
       "StatusResponse": {
         "required": [
@@ -518,7 +518,7 @@
             "$ref": "#/components/schemas/StatusPartDto"
           }
         },
-        "description": "Current overall, drone, and missile danger state."
+        "description": "Текущий общий статус опасности, статус БПЛА и статус ракетной угрозы."
       },
       "TelegramMessageResponse": {
         "required": [
@@ -574,7 +574,7 @@
             }
           }
         },
-        "description": "Stored Telegram message and all classifier decisions produced for it."
+        "description": "Сохраненное Telegram-сообщение и все решения классификаторов по нему."
       },
       "ThreatType": {
         "type": "integer"
@@ -583,7 +583,7 @@
     "securitySchemes": {
       "BasicAuth": {
         "type": "http",
-        "description": "HTTP Basic authentication for admin HTML endpoints.",
+        "description": "HTTP Basic authentication для HTML endpoints админ-панели.",
         "scheme": "basic"
       }
     }

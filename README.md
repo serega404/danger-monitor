@@ -2,6 +2,8 @@
 
 ASP.NET Core Web API сервис для мониторинга Telegram-каналов с сообщениями об опасности для Таганрога и Ростовской области.
 
+Подробная русскоязычная документация API находится в [docs/API.ru.md](docs/API.ru.md). Зафиксированная OpenAPI-спецификация хранится в [openapi/danger-monitor.openapi.json](openapi/danger-monitor.openapi.json), Swagger UI доступен на `/swagger`.
+
 ## Что реализовано
 
 - Rule-based `AlgorithmicClassifier` с fixture-датасетом `DangerMonitor.Tests/fixtures/radar_tgn_samples.json`.
@@ -23,6 +25,12 @@ ASP.NET Core Web API сервис для мониторинга Telegram-кан�
   - `/admin/status`
   - `/admin/messages`
   - `/admin/disagreements`
+
+## API документация
+
+- Полное описание публичных и административных endpoints, схем ответов, требований к Basic Auth, примеров `curl`, локального запуска и deploy: [docs/API.ru.md](docs/API.ru.md).
+- Runtime OpenAPI JSON: `/openapi/v1.json`.
+- Версионируемая копия OpenAPI: [openapi/danger-monitor.openapi.json](openapi/danger-monitor.openapi.json).
 
 ## Запуск локально
 
