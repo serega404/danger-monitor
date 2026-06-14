@@ -1,14 +1,9 @@
 {
-  "openapi": "3.0.4",
+  "openapi": "3.1.1",
   "info": {
     "title": "DangerMonitor.Api | v1",
     "version": "1.0.0"
   },
-  "servers": [
-    {
-      "url": "http://localhost:8080/"
-    }
-  ],
   "paths": {
     "/admin": {
       "get": {
@@ -38,12 +33,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "BasicAuth": []
-          }
-        ]
+        }
       }
     },
     "/admin/status": {
@@ -74,12 +64,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "BasicAuth": []
-          }
-        ]
+        }
       }
     },
     "/admin/messages": {
@@ -110,12 +95,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "BasicAuth": []
-          }
-        ]
+        }
       }
     },
     "/admin/disagreements": {
@@ -146,12 +126,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "BasicAuth": []
-          }
-        ]
+        }
       }
     },
     "/api/status": {
@@ -189,6 +164,10 @@
             "description": "Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 100
             }
@@ -225,6 +204,10 @@
             "description": "Максимальное число записей в ответе. Значение ограничивается диапазоном 1-500.",
             "schema": {
               "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
               "format": "int32",
               "default": 100
             }
@@ -315,12 +298,16 @@
             "$ref": "#/components/schemas/LocationScope"
           },
           "locationName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "rawLocation": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "description": "Информация о локации, извлеченная из Telegram-сообщения об опасности."
@@ -359,23 +346,33 @@
             "$ref": "#/components/schemas/LocationScope"
           },
           "locationName": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "rawLocation": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "confidence": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
             "format": "double"
           },
           "reason": {
             "type": "string"
           },
           "error": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "description": "Результат классификатора, связанный с сохраненным Telegram-сообщением."
@@ -387,25 +384,37 @@
         "type": "object",
         "properties": {
           "type": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "title": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "status": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "format": "int32",
-            "nullable": true
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           },
           "detail": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "instance": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
@@ -424,6 +433,10 @@
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int64"
           },
           "appliedAt": {
@@ -447,8 +460,12 @@
           },
           "telegramMessageId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
-            "format": "int64",
-            "nullable": true
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
           }
         },
         "description": "Сохраненный переход между двумя уровнями опасности."
@@ -470,15 +487,21 @@
           },
           "numericLevel": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int32"
           },
           "stale": {
             "type": "boolean"
           },
           "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           },
           "reason": {
             "type": "string"
@@ -486,7 +509,7 @@
           "location": {
             "oneOf": [
               {
-                "nullable": true
+                "type": "null"
               },
               {
                 "$ref": "#/components/schemas/LocationDto"
@@ -495,6 +518,10 @@
           },
           "confidence": {
             "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
             "format": "double"
           }
         },
@@ -537,6 +564,10 @@
         "properties": {
           "id": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int64"
           },
           "sourceChannel": {
@@ -544,6 +575,10 @@
           },
           "telegramMessageId": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
             "format": "int64"
           },
           "telegramDate": {
@@ -561,8 +596,10 @@
             "type": "string"
           },
           "messageUrl": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "isProcessed": {
             "type": "boolean"
@@ -578,13 +615,6 @@
       },
       "ThreatType": {
         "type": "integer"
-      }
-    },
-    "securitySchemes": {
-      "BasicAuth": {
-        "type": "http",
-        "description": "HTTP Basic authentication для HTML endpoints админ-панели.",
-        "scheme": "basic"
       }
     }
   },

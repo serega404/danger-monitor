@@ -16,9 +16,8 @@ Danger Monitor читает настроенные Telegram-каналы, сох
 
 - Локальный профиль разработки: `http://localhost:5127`
 - Docker/container: `http://localhost:8080`
-- Swagger UI: `/swagger`
 - Runtime OpenAPI JSON: `/openapi/v1.json`
-- Зафиксированная спецификация в репозитории: `openapi/danger-monitor.openapi.json`
+- Build-time спецификация в репозитории: `openapi/DangerMonitor.Api.json`
 
 ## Формат данных
 
@@ -354,26 +353,18 @@ docker compose up --build
 - храните SQLite DB и `telegram.session` в постоянном volume;
 - задавайте сильный `AdminAuth__Password`;
 - публикуйте только нужный порт API;
-- обновляйте `OPENAPI_PUBLIC_URL` при генерации спецификации, если внешний адрес отличается от локального;
 - храните Telegram и LLM credentials вне репозитория.
 
-## OpenAPI и Swagger
+## OpenAPI
 
 Во время работы приложения доступны:
 
-- Swagger UI: `/swagger`
 - OpenAPI JSON: `/openapi/v1.json`
 
-Чтобы обновить зафиксированный OpenAPI-файл после изменения endpoints или описаний:
+Чтобы обновить зафиксированный OpenAPI-файл после изменения endpoints или описаний, запустите сборку проекта:
 
 ```bash
-scripts/generate-openapi.sh
+dotnet build DangerMonitor.Api/DangerMonitor.Api.csproj
 ```
 
-Для генерации со своим публичным адресом:
-
-```bash
-OPENAPI_PUBLIC_URL=https://example.com scripts/generate-openapi.sh
-```
-
-Скрипт собирает API, запускает его с временной SQLite-базой в `/tmp`, скачивает `/openapi/v1.json` и записывает результат в `openapi/danger-monitor.openapi.json`.
+ASP.NET Core build-time генератор записывает результат в `openapi/DangerMonitor.Api.json`.

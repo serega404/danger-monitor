@@ -2,7 +2,7 @@
 
 ASP.NET Core Web API сервис для мониторинга Telegram-каналов с сообщениями об опасности для Таганрога и Ростовской области.
 
-Подробная русскоязычная документация API находится в [docs/API.ru.md](docs/API.ru.md). Зафиксированная OpenAPI-спецификация хранится в [openapi/danger-monitor.openapi.json](openapi/danger-monitor.openapi.json), Swagger UI доступен на `/swagger`.
+Подробная русскоязычная документация API находится в [docs/API.ru.md](docs/API.ru.md). OpenAPI-спецификация генерируется штатными средствами ASP.NET Core и хранится в [openapi/DangerMonitor.Api.json](openapi/DangerMonitor.Api.json).
 
 ## Что реализовано
 
@@ -14,10 +14,9 @@ ASP.NET Core Web API сервис для мониторинга Telegram-кан�
   - `GET /api/history?limit=100`
   - `GET /api/messages?limit=100`
   - `GET /api/health`
-- Swagger/OpenAPI:
-  - Swagger UI: `/swagger` (`http://localhost:5127/swagger` при локальном запуске через launch profile)
+- OpenAPI:
   - Runtime OpenAPI JSON: `/openapi/v1.json`
-  - Зафиксированный OpenAPI документ: `openapi/danger-monitor.openapi.json`
+  - Build-time OpenAPI документ: `openapi/DangerMonitor.Api.json`
 - Telegram User API listener через `WTelegramClient`; только чтение.
 - OpenAI-compatible LLM classifier через `/chat/completions`; включается конфигом.
 - Простая admin UI за Basic Auth:
@@ -30,7 +29,7 @@ ASP.NET Core Web API сервис для мониторинга Telegram-кан�
 
 - Полное описание публичных и административных endpoints, схем ответов, требований к Basic Auth, примеров `curl`, локального запуска и deploy: [docs/API.ru.md](docs/API.ru.md).
 - Runtime OpenAPI JSON: `/openapi/v1.json`.
-- Версионируемая копия OpenAPI: [openapi/danger-monitor.openapi.json](openapi/danger-monitor.openapi.json).
+- Версионируемая копия OpenAPI: [openapi/DangerMonitor.Api.json](openapi/DangerMonitor.Api.json).
 
 ## Запуск локально
 
@@ -41,13 +40,7 @@ dotnet run --project DangerMonitor.Api
 
 По умолчанию SQLite создается автоматически применением EF Core миграций в файл `danger-monitor.db`.
 
-## OpenAPI и Swagger
-
-Во время работы сервиса Swagger UI доступен по адресу:
-
-```text
-http://localhost:5127/swagger
-```
+## OpenAPI
 
 OpenAPI JSON отдается приложением по адресу:
 
@@ -55,27 +48,19 @@ OpenAPI JSON отдается приложением по адресу:
 http://localhost:5127/openapi/v1.json
 ```
 
-В Docker эти же endpoints доступны через опубликованный порт, например `http://localhost:8080/swagger` и `http://localhost:8080/openapi/v1.json`.
+В Docker endpoint доступен через опубликованный порт, например `http://localhost:8080/openapi/v1.json`.
 
-В репозитории хранится сгенерированная копия спецификации:
+В репозитории хранится build-time копия спецификации:
 
 ```text
-openapi/danger-monitor.openapi.json
+openapi/DangerMonitor.Api.json
 ```
 
-Чтобы обновить файл после изменения endpoints:
+Файл обновляется штатной build-time генерацией ASP.NET Core:
 
 ```bash
-scripts/generate-openapi.sh
+dotnet build DangerMonitor.Api/DangerMonitor.Api.csproj
 ```
-
-Для другого публичного адреса сервера:
-
-```bash
-OPENAPI_PUBLIC_URL=https://example.com scripts/generate-openapi.sh
-```
-
-Скрипт запускает API с временной SQLite базой в `/tmp`, скачивает `/openapi/v1.json` и не использует локальный `.env` или `data/`.
 
 ## Миграции
 
